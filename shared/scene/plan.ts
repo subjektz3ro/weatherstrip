@@ -114,10 +114,9 @@ function skyEvents({ input, art, c, add }: Planning): void {
     add("rainbow", packagedAsset(KIND.rainbow, [0]), Z.rainbow);
   }
   const clear = c.dry && spec.clouds[c.cloud] < OVERCAST && !c.weather.fog;
-  // Fireworks burst behind the horizon; over water they play in front, and
-  // light it. They need only the sun to have set: a midsummer national day
-  // in the far north never gets darker than twilight.
-  if (c.fireworks && clear && c.elevation < 0) {
+  // New Year follows the clock alone. A national day needs a clear sky
+  // after sunset, even if midsummer twilight lasts all night.
+  if (c.fireworks === "newYear" || (c.fireworks === "national" && clear && c.elevation < 0)) {
     if (art.overWater) add("fireworks-water", packagedAsset(KIND.fireworks, [1]), Z.overGround);
     else add("fireworks", packagedAsset(KIND.fireworks, [0]), Z.fireworks);
     // Each burst's colour falls on what faces the sky, in step with the show.

@@ -139,7 +139,25 @@ test("a rainbow needs rain just ended, a low sun, no snow and a sun that shows",
   assert.ok(!has(inputFor("RAINBOW", "house", { weather: clouded }), "rainbow"), "no sun, no rainbow");
 });
 
-test("rain puts off the fireworks", () => {
+test("New Year's fireworks play behind the weather in every scene", () => {
+  const environment = { timestamp: Date.UTC(2027, 0, 1) };
+  for (const scene of ["house", "forest", "skyline", "grove", "lakefront"] as const) {
+    for (const [weather, layerName] of [
+      [{ rain: true }, "rain"],
+      [{ snow: true }, "snow"],
+      [{ fog: true }, "fog"],
+      [{ thunder: true }, "rain"],
+    ] as const) {
+      const input = sceneInput({ scene, weather, environment });
+      const show = planned(input, scene === "lakefront" ? "fireworks-water" : "fireworks");
+      const foreground = planned(input, layerName);
+      assert.ok(show && foreground && show.z < foreground.z, `${scene} in ${layerName}`);
+      assert.equal(has(input, "fireworks-glow"), scene !== "lakefront");
+    }
+  }
+});
+
+test("rain puts off national day fireworks", () => {
   const wet = { ...preset("FIREWORKS").weather, rain: true };
   assert.ok(!has(inputFor("FIREWORKS", "house", { weather: wet }), "fireworks"), "rained off");
 });

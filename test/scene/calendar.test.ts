@@ -111,17 +111,23 @@ function fireworksAt(month: number, day: number, hour: number, country?: string)
   return has(inputFor("FIREWORKS", "house", { month, day, hour }, { country }), "fireworks");
 }
 
-test("fireworks are for New Year's Eve in every country, from 20:00 until 01:00", () => {
-  assert.ok(fireworksAt(11, 31, 21) && fireworksAt(11, 31, 21, "EE"), "New Year's Eve, anywhere");
-  assert.ok(fireworksAt(0, 1, 0), "past midnight");
-  assert.ok(!fireworksAt(0, 1, 2), "not at 02:00 on New Year's Day");
-  assert.ok(!fireworksAt(11, 31, 19), "not before 20:00");
-  assert.ok(!fireworksAt(11, 30, 22), "not the night before");
+test("New Year's fireworks begin at midnight in every country", () => {
+  assert.ok(!fireworksAt(11, 31, 20), "no evening show");
+  assert.ok(!fireworksAt(11, 31, 23, "EE"), "still December");
+  assert.ok(fireworksAt(0, 1, 0) && fireworksAt(0, 1, 0, "EE"), "with or without a country");
+  assert.ok(!fireworksAt(0, 2, 0), "only on January 1");
 });
 
 test("New Year's fireworks stop at 01:00 on New Year's Day", () => {
   assert.ok(fireworksAt(0, 1, 0), "in the first hour");
   assert.ok(!fireworksAt(0, 1, 1), "not from 01:00");
+});
+
+test("even the midnight sun leaves New Year's fireworks on the local clock", () => {
+  const input = inputFor("FIREWORKS", "house", { sun: 12 });
+  input.environment.utcOffsetSeconds = 13 * 3600;
+  input.environment.timestamp = Date.UTC(2026, 11, 31, 11);
+  assert.ok(has(input, "fireworks"), "midnight on January 1 at UTC+13");
 });
 
 test("fireworks mark a national day from 20:00, in that country only", () => {

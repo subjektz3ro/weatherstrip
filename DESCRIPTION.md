@@ -44,9 +44,9 @@ layers.
 - **Details**: chimney smoke in the cold, a campfire that heavy rain puts out,
   rush-hour traffic, autumn leaves, fireflies on warm nights, and Christmas and
   Halloween decorations in every scene, lit at night.
-- **Occasional events**: a rainbow after rain, shooting stars, eclipses, and
-  fireworks on New Year's Eve and on your country's national day, their colours
-  lighting the scene.
+- **Occasional events** include rainbows, shooting stars, eclipses and national
+  day fireworks. New Year's fireworks run from midnight to 1 AM local time in
+  any weather.
 - **Scene demo**: sixteen weather presets for any scene, from Settings.
 - **Worldwide**: search by city or postal code; local time, °C or °F, 12- or
   24-hour clock, seasons for both hemispheres.

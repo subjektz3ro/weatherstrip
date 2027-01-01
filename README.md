@@ -66,7 +66,8 @@ autumn wind and winter snow.
   in either hemisphere.
 - Seasonal and timed details: chimney smoke, a campfire, rush-hour traffic, lit
   windows, fireflies, Christmas and Halloween decorations, a rainbow after rain,
-  shooting stars, and fireworks on New Year's Eve and national days.
+  shooting stars and national day fireworks. New Year's fireworks run from
+  midnight to 1 AM on January 1 at the saved place, whatever the weather.
 - Worldwide place search by city or postal code, local time, °C or °F, and a 12-
   or 24-hour clock.
 - A scene demo with sixteen weather presets, and a short tutorial after setup.

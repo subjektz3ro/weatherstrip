@@ -8,12 +8,12 @@ import { HOUR } from "../util/time.ts";
 import { NATIONAL_DAYS } from "./national-days.ts";
 
 export type Holiday = "christmas" | "halloween";
+export type Fireworks = "newYear" | "national";
 
-// New Year as month * 100 + day: fireworks run from the evening before into the first hour.
-const NEW_YEARS_EVE = 1231;
+// January 1 as month * 100 + day.
 const NEW_YEARS_DAY = 101;
-/** Fireworks start at this hour of the evening; the plan also waits for the sun to set. */
-const FIREWORKS_FROM_HOUR = 20;
+/** National day fireworks also wait for sunset and clear weather. */
+const NATIONAL_DAY_FROM_HOUR = 20;
 
 export { seasonalMonth, calendarQuarter, seasonQuarter } from "../model/foliage.ts";
 
@@ -44,15 +44,12 @@ export function holidayIndex(holiday: Holiday): number {
   return holiday === "christmas" ? 0 : 1;
 }
 
-/**
- * Whether tonight is a fireworks night here: New Year's Eve anywhere, or the
- * country's national day.
- */
-export function fireworksNight(local: Date, country: string | undefined): boolean {
+/** Everywhere celebrates the first hour of the new year on the local clock. */
+export function fireworksNight(local: Date, country: string | undefined): Fireworks | null {
   const day = calendarDay(local);
   const hour = local.getUTCHours();
-  if ((day === NEW_YEARS_EVE && hour >= FIREWORKS_FROM_HOUR) || (day === NEW_YEARS_DAY && hour < 1)) return true;
-  return !!country && NATIONAL_DAYS[country] === day && hour >= FIREWORKS_FROM_HOUR;
+  if (day === NEW_YEARS_DAY && hour === 0) return "newYear";
+  return country && NATIONAL_DAYS[country] === day && hour >= NATIONAL_DAY_FROM_HOUR ? "national" : null;
 }
 
 /**

@@ -20,7 +20,7 @@ import {
   seasonalMonth,
   seasonQuarter,
 } from "./calendar.ts";
-import type { Holiday } from "./calendar.ts";
+import type { Fireworks, Holiday } from "./calendar.ts";
 
 /**
  * Wind speeds, in km/h, at which the artwork changes: foliage stirs, then
@@ -150,7 +150,7 @@ export interface Conditions {
   /** Winter, spring, summer, autumn as 0-3, for art that distinguishes all four. */
   quarter: number;
   holiday: Holiday | null;
-  fireworks: boolean;
+  fireworks: Fireworks | null;
   /** Index into the catalog's cloud-cover steps. */
   cloud: number;
   light: number;

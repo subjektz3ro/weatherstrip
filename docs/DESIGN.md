@@ -75,6 +75,11 @@ every weather and light variant of the ground. An overlay that must leave a
 silhouette standing, such as lightning over the lakefront skyline, is cut out
 around it in the pipeline. `SCENE_ART` says which scenes take which.
 
+New Year's fireworks run from 00:00 to 01:00 on January 1 at the saved place, in
+any weather, even under a midnight sun. The live scene includes the local hour
+in its key so the first tick across either boundary picks up the change.
+National day fireworks still wait for 20:00, sunset and clear weather.
+
 Fireworks burst behind the ground, except at the Lakefront, where they play in
 front of the water and colour it. Elsewhere a second overlay casts each burst's
 colour on what faces the sky: rooflines, treetops, the forest ridge, the lawn or

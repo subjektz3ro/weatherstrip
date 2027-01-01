@@ -338,7 +338,7 @@ test("lamps, an overcast sky and the other scenes know only snow or none", () =>
 });
 
 test("snow on a fireworks night catches more of the bursts' light", () => {
-  const newYear = { month: 12, day: 31, hour: 23, minute: 50, elev: -30 };
+  const newYear = { month: 1, day: 1, hour: 0, minute: 10, elev: -30 };
   assert.equal(ref(planned(at("house", newYear), "fireworks-glow")), asset("glow", [0, 0]));
   const snowy = at("house", newYear, { snow_depth_m: 0.2, temp_c: -4 });
   assert.equal(ref(planned(snowy, "fireworks-glow")), asset("glow", [0, 1]));

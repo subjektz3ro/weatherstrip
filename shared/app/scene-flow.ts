@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // The live scene, the wheel's forecast preview and the written report.
-import { MINUTE } from "../util/time.ts";
+import { HOUR, MINUTE } from "../util/time.ts";
 import { demoInput, DEMO_PRESETS } from "../scene/demo.ts";
 import { availableHours, hourLabel, moveHour } from "../weather/forecast.ts";
 import { sceneSettings } from "../model/preferences.ts";
@@ -78,8 +78,10 @@ export function updateScene(app: App, replace = false): boolean {
     afterRain: afterRain(app, weather, now),
     country: place.country,
   };
-  // Everything that picks artwork, so an unchanged scene is not requested again.
-  const key = (state.forecast?.start || "live") + JSON.stringify(request);
+  // Replan on the first tick of a new local hour. Otherwise midnight
+  // fireworks can start or stop nearly a minute late between refreshes.
+  const when = state.forecast?.start ?? Math.floor((now + state.clockOffset * 1000) / HOUR);
+  const key = when + JSON.stringify(request);
   return sendScene(app, key, replace, now, () => ({
     ...request,
     seed: Math.floor((now - app.launched) / SEED_PERIOD_MS),

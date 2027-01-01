@@ -74,6 +74,28 @@ test("the live scene follows the moon rising between weather polls", async (t) =
   assert.ok(planScene(h.scenes.at(-1)!).layers.some((layer) => layer.id === "layer-moon"));
 });
 
+// Chicago is six hours behind UTC. Launch just before each boundary so the
+// next ordinary scene refresh would be almost a minute late.
+for (const [hour, showing] of [
+  [6, true],
+  [7, false],
+] as const) {
+  test(`overcast New Year's fireworks ${showing ? "start at midnight" : "stop at 01:00"} locally`, async (t) => {
+    const h = appHarness(t, { now: Date.UTC(2027, 0, 1, hour) - 3000, realEngine: true });
+    h.setConditions({ cloud_frac: 0.85 });
+    await h.start();
+    await h.advance(2000);
+    assert.equal(h.visible.has("layer-fireworks"), !showing);
+    await h.advance(1000);
+    assert.ok(h.visible.has("layer-clouds"));
+    for (const id of ["layer-fireworks", "layer-fireworks-glow"]) {
+      const layer = h.visible.get(id);
+      assert.equal(!!layer && layer.opacity !== 0, showing, id);
+    }
+    assert.equal(h.fetchWeather.mock.callCount(), 1);
+  });
+}
+
 // When the clocks change, Chicago moves between -6 (CST) and -5 (CDT) hours.
 const CLOCK_CHANGES = [
   ["forward", Date.UTC(2026, 2, 8, 7, 59), -21600, -18000],

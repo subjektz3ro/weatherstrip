@@ -23,7 +23,7 @@ test("US territories share the Fourth of July", () => {
 });
 
 test("a country with no fixed national day has no fireworks night of its own", () => {
-  assert.ok(!fireworksOn(6, 4, "IL"), "a country with no fixed date gets New Year's Eve only");
+  assert.ok(!fireworksOn(6, 4, "IL"), "a country with no fixed date gets only the New Year show");
 });
 
 test("every entry is for a country the app knows", () => {
