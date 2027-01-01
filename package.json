@@ -33,7 +33,7 @@
     "@busy-app/cli": "0.6.0",
     "@eslint/js": "10.0.1",
     "@types/node": "24.19.4",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "globals": "17.14.0",
     "prettier": "3.10.1",
     "typescript": "6.0.3",
